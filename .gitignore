@@ -1,0 +1,49 @@
+# Compilación
+target/
+/out/
+/bin/
+*.class
+dependency-reduced-pom.xml
+
+# Informes de Allure: se generan en cada ejecución
+.allure/
+informes/
+allure-results/
+allure-report/
+
+# Playwright: trazas, capturas y videos
+test-results/
+playwright-report/
+
+# Registros y volcados de la JVM
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# Datos locales y credenciales
+.env
+.env.*
+!.env.example
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# VS Code
+.vscode/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Sistema operativo y temporales
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*~

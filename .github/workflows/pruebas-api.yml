@@ -1,0 +1,127 @@
+name: Pruebas de API
+
+on:
+  push:
+    branches: [main, feature]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      defectos:
+        description: Errores del backend que reproduce el emulador ("ninguno" = funciona bien)
+        type: choice
+        default: "A,B"
+        options: ["A,B", A, B, ninguno, PAGO_SIN_CLAVE, COBRO_PRIMER_DIA, CUPO_SIN_BLOQUEO]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Con los hallazgos A y B este trabajo termina en rojo: el backend emulado incumple la regla y las
+  # pruebas lo señalan. El informe se publica igual.
+  pruebas:
+    name: Pruebas e informe
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEFECTOS: ${{ inputs.defectos || 'A,B' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Recuperar Allure
+        uses: actions/cache@v6
+        with:
+          path: |
+            .allure/allure-*
+            .allure/node-*
+            .allure/bin
+          key: allure-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+
+      - name: Recuperar el historial del informe
+        uses: actions/cache/restore@v6
+        with:
+          path: .allure/history
+          key: historial-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            historial-${{ github.ref_name }}-
+            historial-main-
+
+      - name: Ejecutar las pruebas y generar el informe
+        run: ./mvnw -B -ntp clean verify "-Ddefectos=$DEFECTOS"
+
+      - name: Resumen
+        if: always()
+        run: scripts/resumen.sh >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar el informe como artefacto
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-allure
+          path: target/informe-allure/index.html
+          if-no-files-found: warn
+          retention-days: 30
+
+      # Solo se guarda la ejecución normal, para que la evolución compare siempre lo mismo.
+      - name: Guardar el historial del informe
+        if: ${{ !cancelled() && env.DEFECTOS == 'A,B' }}
+        uses: actions/cache/save@v6
+        with:
+          path: .allure/history
+          key: historial-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Demuestra que el rojo viene del backend: sin errores todo pasa, y cada error lo detectan los
+  # casos previstos y ningún otro. Este trabajo debe quedar en verde.
+  verificacion:
+    name: "Verificación: ${{ matrix.defecto }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        defecto: [ninguno, A, B, PAGO_SIN_CLAVE, COBRO_PRIMER_DIA, CUPO_SIN_BLOQUEO]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Comprobar qué casos fallan
+        run: scripts/verificar-deteccion.sh ${{ matrix.defecto }}
+
+  # Opcional: deja el informe en una página pública. Se activa con la variable PUBLICAR_INFORME=true
+  # del repositorio y con Settings > Pages > Source: GitHub Actions.
+  publicar:
+    name: Publicar en GitHub Pages
+    needs: pruebas
+    if: >-
+      ${{ !cancelled() && vars.PUBLICAR_INFORME == 'true' && github.ref == 'refs/heads/main'
+      && github.event_name != 'pull_request' && (inputs.defectos || 'A,B') == 'A,B' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: informe-allure
+          path: informe
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: informe
+      - id: pages
+        uses: actions/deploy-pages@v5
