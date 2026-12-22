@@ -49,14 +49,17 @@ En IntelliJ también puedes ejecutar la clase `EjecutarCasosIT`; así no se gene
 
 El flujo [`pruebas-api.yml`](.github/workflows/pruebas-api.yml) corre al subir cambios a `main` o `feature`, al abrir un pull request hacia `main` y a mano:
 
-1. Abre **Actions > Pruebas de API > Run workflow**.
-2. Elige qué errores del backend reproducir (por defecto, A y B) y ejecuta.
-3. Al terminar, descarga **informe-allure** en la sección *Artifacts* y abre `index.html`.
+1. Abre **Actions > Pruebas de API > Run workflow** y ejecuta.
+2. Al terminar, descarga el informe en la sección *Artifacts*, descomprímelo y abre `index.html`.
 
-El flujo tiene dos partes:
+Hace dos ejecuciones de los mismos casos:
 
-- **Pruebas e informe:** ejecuta los casos con los hallazgos A y B. **Queda en rojo mientras el backend tenga esos errores**, y el informe se publica igual. El resumen de la ejecución dice qué escenarios fallaron y si era lo previsto.
-- **Verificación:** debe quedar en **verde**. Comprueba que sin errores todo pasa, y que cada error lo detectan los casos previstos y ningún otro. Así se demuestra que el rojo viene del backend y no de la automatización.
+| Trabajo | Comando | Resultado esperado | Informe |
+|---|---|---|---|
+| **Con hallazgos A y B** | `./mvnw clean verify` | **Rojo:** 7 de 14 fallan | `informe-allure` |
+| **Backend corregido** | `./mvnw clean verify -Ddefectos=ninguno` | **Verde:** pasan los 14 | `informe-allure-backend-corregido` |
+
+El rojo es correcto mientras el backend tenga los hallazgos. El verde, con los mismos casos y el mismo código, demuestra que el error está en el backend y no en la automatización. El resumen de cada ejecución dice qué escenarios fallaron.
 
 **Informe en línea (opcional).** Para publicarlo en GitHub Pages, elige *GitHub Actions* en **Settings > Pages** y crea la variable `PUBLICAR_INFORME` con valor `true` en **Settings > Secrets and variables > Actions > Variables**. La página será pública.
 
@@ -80,4 +83,4 @@ allurerc.mjs                    Presentación del informe
 ## Ramas
 
 - `main`: versión estable.
-- `feature`: desarrollo. Los cambios llegan a `main` por pull request, con la verificación en verde.
+- `feature`: desarrollo. Los cambios llegan a `main` por pull request, con el trabajo "Backend corregido" en verde.

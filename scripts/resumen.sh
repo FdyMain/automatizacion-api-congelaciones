@@ -34,4 +34,4 @@ case "${DEFECTOS:-A,B}" in
   *) echo "El emulador se ejecutó con estos errores: **$DEFECTOS**." ;;
 esac
 echo
-echo "El informe completo está en **Artifacts > informe-allure**. Descárgalo, descomprímelo y abre \`index.html\`."
+echo "El informe completo está en **Artifacts > ${INFORME:-informe-allure}**. Descárgalo, descomprímelo y abre \`index.html\`."

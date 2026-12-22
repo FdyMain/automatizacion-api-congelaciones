@@ -75,11 +75,11 @@ La presentación se configura en `allurerc.mjs`.
 Tres pruebas de que el rojo viene del backend:
 
 1. **El mensaje compara contra la regla.** Por ejemplo, vencimiento esperado 20/04/2026 y obtenido 10/05/2026, con el JSON de la respuesta adjunto.
-2. **Sin los errores, todo pasa**, con los mismos `.feature` y el mismo código: `-Ddefectos=ninguno`.
-3. **Cada error lo detectan los casos previstos y ningún otro.** Se comprueba así, y también en el pipeline:
+2. **Sin los errores, todo pasa**, con los mismos `.feature` y el mismo código: `-Ddefectos=ninguno`. El pipeline hace las dos ejecuciones.
+3. **Cada error lo detectan los casos previstos y ningún otro.** Se comprueba en local, un error a la vez:
 
 ```bash
-scripts/verificar-deteccion.sh A     # en Windows, desde Git Bash
+bash scripts/verificar-deteccion.sh A     # en Windows, desde Git Bash
 ```
 
 | Error | Casos que fallan |

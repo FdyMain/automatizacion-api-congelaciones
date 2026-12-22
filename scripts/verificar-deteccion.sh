@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ejecuta los casos con un defecto del emulador y comprueba que fallan los previstos y ningún otro.
 # Con "ninguno" comprueba que, si el backend funciona bien, todo pasa.
-# Uso: scripts/verificar-deteccion.sh A
+# Uso: bash scripts/verificar-deteccion.sh A
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -19,7 +19,7 @@ esac
 
 rm -rf target/failsafe-reports
 # El resultado se decide con el reporte y no con el código de salida: con un defecto, debe fallar.
-./mvnw -B -ntp -q test-compile failsafe:integration-test -Ddefectos="$defecto" || true
+sh ./mvnw -B -ntp -q test-compile failsafe:integration-test -Ddefectos="$defecto" || true
 
 reporte=target/failsafe-reports/TEST-com.membresias.pruebas.EjecutarCasosIT.xml
 if ! grep -q '<testcase ' "$reporte" 2> /dev/null; then

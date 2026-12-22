@@ -6,12 +6,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      defectos:
-        description: Errores del backend que reproduce el emulador ("ninguno" = funciona bien)
-        type: choice
-        default: "A,B"
-        options: ["A,B", A, B, ninguno, PAGO_SIN_CLAVE, COBRO_PRIMER_DIA, CUPO_SIN_BLOQUEO]
 
 permissions:
   contents: read
@@ -21,14 +15,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Con los hallazgos A y B este trabajo termina en rojo: el backend emulado incumple la regla y las
-  # pruebas lo señalan. El informe se publica igual.
+  # Dos ejecuciones de los mismos casos:
+  # - Con los hallazgos A y B termina en rojo: el backend emulado incumple la regla y las pruebas lo
+  #   señalan. El informe se publica igual.
+  # - Con el backend corregido debe terminar en verde.
   pruebas:
-    name: Pruebas e informe
+    name: ${{ matrix.nombre }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      DEFECTOS: ${{ inputs.defectos || 'A,B' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nombre: Con hallazgos A y B
+            defectos: "A,B"
+            opciones: ""
+            informe: informe-allure
+          - nombre: Backend corregido
+            defectos: ninguno
+            opciones: -Ddefectos=ninguno
+            informe: informe-allure-backend-corregido
     steps:
       - uses: actions/checkout@v7
 
@@ -51,54 +57,35 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .allure/history
-          key: historial-${{ github.ref_name }}-${{ github.run_id }}
-          restore-keys: |
-            historial-${{ github.ref_name }}-
-            historial-main-
+          key: ${{ matrix.informe }}-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: ${{ matrix.informe }}-${{ github.ref_name }}-
 
+      # Se llama con sh y bash porque Git en Windows no guarda el permiso de ejecución.
       - name: Ejecutar las pruebas y generar el informe
-        run: ./mvnw -B -ntp clean verify "-Ddefectos=$DEFECTOS"
+        run: sh ./mvnw -B -ntp clean verify ${{ matrix.opciones }}
 
       - name: Resumen
         if: always()
-        run: scripts/resumen.sh >> "$GITHUB_STEP_SUMMARY"
+        env:
+          DEFECTOS: ${{ matrix.defectos }}
+          INFORME: ${{ matrix.informe }}
+        run: bash scripts/resumen.sh >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar el informe como artefacto
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: informe-allure
+          name: ${{ matrix.informe }}
           path: target/informe-allure/index.html
           if-no-files-found: warn
           retention-days: 30
 
-      # Solo se guarda la ejecución normal, para que la evolución compare siempre lo mismo.
       - name: Guardar el historial del informe
-        if: ${{ !cancelled() && env.DEFECTOS == 'A,B' }}
+        if: ${{ !cancelled() }}
         uses: actions/cache/save@v6
         with:
           path: .allure/history
-          key: historial-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-
-  # Demuestra que el rojo viene del backend: sin errores todo pasa, y cada error lo detectan los
-  # casos previstos y ningún otro. Este trabajo debe quedar en verde.
-  verificacion:
-    name: "Verificación: ${{ matrix.defecto }}"
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        defecto: [ninguno, A, B, PAGO_SIN_CLAVE, COBRO_PRIMER_DIA, CUPO_SIN_BLOQUEO]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 17
-          cache: maven
-      - name: Comprobar qué casos fallan
-        run: scripts/verificar-deteccion.sh ${{ matrix.defecto }}
+          key: ${{ matrix.informe }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   # Opcional: deja el informe en una página pública. Se activa con la variable PUBLICAR_INFORME=true
   # del repositorio y con Settings > Pages > Source: GitHub Actions.
@@ -107,7 +94,7 @@ jobs:
     needs: pruebas
     if: >-
       ${{ !cancelled() && vars.PUBLICAR_INFORME == 'true' && github.ref == 'refs/heads/main'
-      && github.event_name != 'pull_request' && (inputs.defectos || 'A,B') == 'A,B' }}
+      && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
