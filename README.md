@@ -2,6 +2,8 @@
 
 Cinco casos de prueba escritos en Gherkin (`.feature`) y automatizados con **Cucumber** y **Playwright para Java**, con informe en **Allure**. Se ejecutan contra un emulador incluido en el proyecto: no hay que desplegar ni instalar ningún servicio.
 
+**Repositorio:** [github.com/FdyMain/automatizacion-api-congelaciones](https://github.com/FdyMain/automatizacion-api-congelaciones) · **Ejecuciones:** [GitHub Actions](https://github.com/FdyMain/automatizacion-api-congelaciones/actions/workflows/pruebas-api.yml)
+
 > **Es normal que la ejecución termine en rojo.** El emulador reproduce los hallazgos A y B del backend, y los casos 1, 2 y 4 los detectan. Con el backend corregido (`-Ddefectos=ninguno`) todo pasa.
 
 | Documento | Contenido |
@@ -14,6 +16,9 @@ Cinco casos de prueba escritos en Gherkin (`.feature`) y automatizados con **Cuc
 Solo necesitas **Java 17 o superior** e internet la primera vez. Maven no hace falta: el proyecto trae su propio lanzador.
 
 ```bash
+git clone https://github.com/FdyMain/automatizacion-api-congelaciones.git
+cd automatizacion-api-congelaciones
+
 ./mvnw clean verify        # Linux, macOS o Git Bash
 .\mvnw.cmd clean verify    # Windows
 ```
@@ -49,7 +54,7 @@ En IntelliJ también puedes ejecutar la clase `EjecutarCasosIT`; así no se gene
 
 El flujo [`pruebas-api.yml`](.github/workflows/pruebas-api.yml) corre al subir cambios a `main` o `feature`, al abrir un pull request hacia `main` y a mano:
 
-1. Abre **Actions > Pruebas de API > Run workflow** y ejecuta.
+1. Abre [**Pruebas de API**](https://github.com/FdyMain/automatizacion-api-congelaciones/actions/workflows/pruebas-api.yml) en Actions, pulsa **Run workflow** y ejecuta. Requiere permiso de escritura en el repositorio; sin él, puedes consultar la última ejecución.
 2. Al terminar, descarga el informe en la sección *Artifacts*, descomprímelo y abre `index.html`.
 
 Hace dos ejecuciones de los mismos casos:
