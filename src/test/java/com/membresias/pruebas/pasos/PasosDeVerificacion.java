@@ -6,7 +6,11 @@ import com.membresias.pruebas.clientes.Respuesta;
 import io.cucumber.java.es.Entonces;
 import java.time.LocalDate;
 
-/** Pasos "Entonces": comparan lo que hizo el sistema con lo que exige la regla. */
+/**
+ * Pasos "Entonces": comparan lo que hizo el sistema con lo que exige la regla.
+ *
+ * @author Fredy Ardila
+ */
 public class PasosDeVerificacion {
 
     private final Contexto contexto;

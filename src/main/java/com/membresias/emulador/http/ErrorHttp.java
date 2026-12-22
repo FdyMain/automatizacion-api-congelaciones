@@ -1,6 +1,10 @@
 package com.membresias.emulador.http;
 
-/** Error que se convierte en una respuesta con código HTTP, código de negocio y mensaje. */
+/**
+ * Error que se convierte en una respuesta con código HTTP, código de negocio y mensaje.
+ *
+ * @author Fredy Ardila
+ */
 public class ErrorHttp extends RuntimeException {
 
     private final int estado;

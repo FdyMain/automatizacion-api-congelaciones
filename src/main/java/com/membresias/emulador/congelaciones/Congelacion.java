@@ -6,6 +6,7 @@ import java.time.LocalDate;
  * Congelación guardada.
  *
  * @param fechasCorridas indica si ya se sumaron sus días; evita sumarlos otra vez en un reintento
+ * @author Fredy Ardila
  */
 public record Congelacion(
         String id,

@@ -1,4 +1,5 @@
 # language: es
+# Autor: Fredy Ardila
 @caso4 @api @hallazgo_A @severity=critical
 Característica: Caso 4. Límites de duración
   Falla hoy con 60 días: es el hallazgo A. Puede haber otro límite mal puesto.

@@ -3,7 +3,11 @@ package com.membresias.emulador.pagos;
 import com.membresias.emulador.http.ClienteJson;
 import java.time.LocalDate;
 
-/** Lo que el microservicio usa para hablar con el proveedor de pagos. */
+/**
+ * Lo que el microservicio usa para hablar con el proveedor de pagos.
+ *
+ * @author Fredy Ardila
+ */
 public final class PagosCliente {
 
     private final ClienteJson http = new ClienteJson();

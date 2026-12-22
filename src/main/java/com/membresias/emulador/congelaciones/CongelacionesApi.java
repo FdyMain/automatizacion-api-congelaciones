@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 /**
  * Rutas HTTP del microservicio. Las que empiezan por /emulador no existirían en el servicio real:
  * sirven para preparar datos, fijar la fecha y lanzar los procesos nocturnos.
+ *
+ * @author Fredy Ardila
  */
 public final class CongelacionesApi implements AutoCloseable {
 

@@ -3,7 +3,11 @@ package com.membresias.emulador.http;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import java.util.Map;
 
-/** Petición recibida: el identificador de la ruta, los parámetros, la clave de idempotencia y el cuerpo. */
+/**
+ * Petición recibida: el identificador de la ruta, los parámetros, la clave de idempotencia y el cuerpo.
+ *
+ * @author Fredy Ardila
+ */
 public record Peticion(
         String id, Map<String, String> parametros, String claveIdempotencia, byte[] cuerpo) {
 

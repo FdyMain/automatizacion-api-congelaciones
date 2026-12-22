@@ -5,7 +5,11 @@ import java.time.LocalDate;
 import java.util.Map;
 import java.util.stream.StreamSupport;
 
-/** Consulta lo que recibió el proveedor de pagos emulado y programa sus fallos. */
+/**
+ * Consulta lo que recibió el proveedor de pagos emulado y programa sus fallos.
+ *
+ * @author Fredy Ardila
+ */
 public final class PagosCliente {
 
     private final ClienteHttp http;

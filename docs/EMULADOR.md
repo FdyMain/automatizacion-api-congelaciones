@@ -1,5 +1,7 @@
 # Emulador
 
+**Autor:** Fredy Ardila
+
 Reemplaza dos sistemas que no están disponibles para las pruebas: la **API de congelaciones** (con su Lambda y el proceso de cobros) y el **proveedor de pagos**. Está escrito en Java, usa el servidor HTTP del JDK y guarda los datos en memoria.
 
 No es un conjunto de respuestas fijas: **aplica las reglas**, y reproduce los dos errores del backend que afectan a estos casos: los hallazgos A y B.

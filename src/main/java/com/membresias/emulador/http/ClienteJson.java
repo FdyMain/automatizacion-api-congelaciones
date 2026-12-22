@@ -8,7 +8,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-/** Envía un POST con JSON de un servicio emulado al otro y exige una respuesta 2xx. */
+/**
+ * Envía un POST con JSON de un servicio emulado al otro y exige una respuesta 2xx.
+ *
+ * @author Fredy Ardila
+ */
 public final class ClienteJson {
 
     private static final Duration ESPERA = Duration.ofSeconds(2);

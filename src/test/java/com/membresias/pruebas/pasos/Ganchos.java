@@ -9,7 +9,11 @@ import io.cucumber.java.ParameterType;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/** Lo que ocurre antes y después de los escenarios, y los tipos propios que usan los pasos. */
+/**
+ * Lo que ocurre antes y después de los escenarios, y los tipos propios que usan los pasos.
+ *
+ * @author Fredy Ardila
+ */
 public class Ganchos {
 
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy");

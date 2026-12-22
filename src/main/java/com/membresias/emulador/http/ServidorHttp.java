@@ -18,7 +18,11 @@ import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Servidor HTTP mínimo sobre el del JDK: asocia método y ruta con una función. */
+/**
+ * Servidor HTTP mínimo sobre el del JDK: asocia método y ruta con una función.
+ *
+ * @author Fredy Ardila
+ */
 public final class ServidorHttp implements AutoCloseable {
 
     private record Ruta(String metodo, Pattern patron, Function<Peticion, Respuesta> accion) {}

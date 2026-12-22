@@ -4,7 +4,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-/** Rutas de negocio de la API de congelaciones. */
+/**
+ * Rutas de negocio de la API de congelaciones.
+ *
+ * @author Fredy Ardila
+ */
 public final class CongelacionesCliente {
 
     private final ClienteHttp http;

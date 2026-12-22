@@ -12,7 +12,11 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Reglas de negocio, proceso nocturno (Lambda) y proceso de cobros. Los datos viven en memoria. */
+/**
+ * Reglas de negocio, proceso nocturno (Lambda) y proceso de cobros. Los datos viven en memoria.
+ *
+ * @author Fredy Ardila
+ */
 public final class CongelacionesServicio {
 
     static final int DIAS_MINIMOS = 7;

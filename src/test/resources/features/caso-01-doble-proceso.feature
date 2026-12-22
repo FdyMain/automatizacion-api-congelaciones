@@ -1,4 +1,5 @@
 # language: es
+# Autor: Fredy Ardila
 @caso1 @api @lambda @hallazgo_B @severity=blocker
 Característica: Caso 1. Doble proceso de la Lambda
   Ya ocurrió: es el hallazgo B. Regala días y nadie lo nota en pantalla.

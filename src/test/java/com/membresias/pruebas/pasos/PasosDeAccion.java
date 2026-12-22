@@ -10,7 +10,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
-/** Pasos "Cuando": ejecutan lo que se quiere probar. */
+/**
+ * Pasos "Cuando": ejecutan lo que se quiere probar.
+ *
+ * @author Fredy Ardila
+ */
 public class PasosDeAccion {
 
     private static final int SIN_CONTENIDO = 204;

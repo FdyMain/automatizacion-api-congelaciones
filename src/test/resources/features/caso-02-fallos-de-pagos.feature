@@ -1,4 +1,5 @@
 # language: es
+# Autor: Fredy Ardila
 @caso2 @api @lambda @pagos @hallazgo_B @severity=critical
 Característica: Caso 2. Fallos al avisar a Pagos
   Sin ambiente de Pagos, nadie ha visto cómo se comporta el sistema ante sus fallos.

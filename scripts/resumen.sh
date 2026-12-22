@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Escribe en Markdown el resumen que se ve en la página de la ejecución de GitHub Actions.
+# Autor: Fredy Ardila
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

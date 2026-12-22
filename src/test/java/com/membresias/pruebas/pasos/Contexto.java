@@ -13,6 +13,8 @@ import java.util.List;
 /**
  * Lo que comparten los pasos de un mismo escenario. Cucumber crea uno nuevo por escenario, con su
  * propio emulador, así que ninguno depende de los datos, la fecha o los fallos que dejó otro.
+ *
+ * @author Fredy Ardila
  */
 public class Contexto {
 

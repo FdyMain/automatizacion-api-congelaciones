@@ -6,6 +6,7 @@ import java.time.LocalDate;
  * Membresía de un afiliado.
  *
  * @param diasUsados días de congelación consumidos en el año antes de empezar la prueba
+ * @author Fredy Ardila
  */
 public record Membresia(
         String afiliadoId,

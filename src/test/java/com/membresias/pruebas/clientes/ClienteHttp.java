@@ -23,7 +23,11 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-/** Envía peticiones con Playwright y deja cada petición y respuesta en el informe de Allure. */
+/**
+ * Envía peticiones con Playwright y deja cada petición y respuesta en el informe de Allure.
+ *
+ * @author Fredy Ardila
+ */
 public final class ClienteHttp implements AutoCloseable {
 
     /** Las pruebas de API no abren navegadores, así que no hace falta descargarlos. */

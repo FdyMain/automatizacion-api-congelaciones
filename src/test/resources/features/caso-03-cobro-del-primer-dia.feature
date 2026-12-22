@@ -1,4 +1,5 @@
 # language: es
+# Autor: Fredy Ardila
 @caso3 @api @lambda @pagos @severity=critical
 Característica: Caso 3. Cobro del primer día
   Entre las 00:00 y la 01:00 la congelación ya empezó, pero aún no está activa.

@@ -1,5 +1,7 @@
 # Pruebas de API
 
+**Autor:** Fredy Ardila
+
 ## Qué se prueba
 
 Cinco casos del documento de escenarios, que producen 14 ejecuciones. Cada uno está en un archivo `.feature` de `src/test/resources/features`.

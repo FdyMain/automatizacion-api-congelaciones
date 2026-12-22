@@ -1,4 +1,5 @@
 # language: es
+# Autor: Fredy Ardila
 @caso6 @api @concurrencia @severity=critical
 Característica: Caso 6. Cupo anual con solicitudes simultáneas
   Validar cada solicitud por separado no protege el máximo de 90 días.

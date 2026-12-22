@@ -2,6 +2,7 @@
 # Ejecuta los casos con un defecto del emulador y comprueba que fallan los previstos y ningún otro.
 # Con "ninguno" comprueba que, si el backend funciona bien, todo pasa.
 # Uso: bash scripts/verificar-deteccion.sh A
+# Autor: Fredy Ardila
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

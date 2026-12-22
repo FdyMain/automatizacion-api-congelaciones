@@ -1,6 +1,10 @@
 package com.membresias.emulador.pagos;
 
-/** Fallos que el proveedor puede cometer en la siguiente suspensión. Cada uno ocurre una sola vez. */
+/**
+ * Fallos que el proveedor puede cometer en la siguiente suspensión. Cada uno ocurre una sola vez.
+ *
+ * @author Fredy Ardila
+ */
 public enum FalloPagos {
     NINGUNO,
     /** Registra la suspensión, pero corta la conexión sin contestar ni confirmar. */

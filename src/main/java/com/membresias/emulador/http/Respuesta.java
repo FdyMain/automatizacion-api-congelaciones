@@ -1,6 +1,10 @@
 package com.membresias.emulador.http;
 
-/** Respuesta que devuelve una ruta. */
+/**
+ * Respuesta que devuelve una ruta.
+ *
+ * @author Fredy Ardila
+ */
 public record Respuesta(int estado, Object cuerpo) {
 
     /** Valor especial: el servidor corta la conexión sin contestar. */

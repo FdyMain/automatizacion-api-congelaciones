@@ -6,7 +6,11 @@ import com.membresias.emulador.pagos.PagosApi;
 import com.membresias.emulador.pagos.PagosCliente;
 import java.util.Set;
 
-/** Arranca y detiene los dos servicios emulados: la API de congelaciones y el proveedor de pagos. */
+/**
+ * Arranca y detiene los dos servicios emulados: la API de congelaciones y el proveedor de pagos.
+ *
+ * @author Fredy Ardila
+ */
 public final class Emulador implements AutoCloseable {
 
     private static final int PUERTO_LIBRE = 0;

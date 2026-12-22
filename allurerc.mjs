@@ -16,6 +16,7 @@ const copo =
 export default {
   historyLimit: 20,
   variables: {
+    Autor: "Fredy Ardila",
     Entorno: enActions ? "GitHub Actions" : "Local",
     Rama: process.env.GITHUB_REF_NAME || "local",
     Sistema: "API y Pagos emulados",

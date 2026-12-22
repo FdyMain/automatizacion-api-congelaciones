@@ -2,7 +2,7 @@
 
 Cinco casos de prueba escritos en Gherkin (`.feature`) y automatizados con **Cucumber** y **Playwright para Java**, con informe en **Allure**. Se ejecutan contra un emulador incluido en el proyecto: no hay que desplegar ni instalar ningún servicio.
 
-**Repositorio:** [github.com/FdyMain/automatizacion-api-congelaciones](https://github.com/FdyMain/automatizacion-api-congelaciones) · **Ejecuciones:** [GitHub Actions](https://github.com/FdyMain/automatizacion-api-congelaciones/actions/workflows/pruebas-api.yml)
+**Autor:** Fredy Ardila · **Repositorio:** [github.com/FdyMain/automatizacion-api-congelaciones](https://github.com/FdyMain/automatizacion-api-congelaciones) · **Ejecuciones:** [GitHub Actions](https://github.com/FdyMain/automatizacion-api-congelaciones/actions/workflows/pruebas-api.yml)
 
 > **Es normal que la ejecución termine en rojo.** El emulador reproduce los hallazgos A y B del backend, y los casos 1, 2 y 4 los detectan. Con el backend corregido (`-Ddefectos=ninguno`) todo pasa.
 

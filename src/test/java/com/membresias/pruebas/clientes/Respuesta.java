@@ -3,7 +3,11 @@ package com.membresias.pruebas.clientes;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.time.LocalDate;
 
-/** Respuesta recibida: código HTTP y cuerpo JSON. */
+/**
+ * Respuesta recibida: código HTTP y cuerpo JSON.
+ *
+ * @author Fredy Ardila
+ */
 public record Respuesta(int estado, JsonNode cuerpo) {
 
     public String texto(String campo) {

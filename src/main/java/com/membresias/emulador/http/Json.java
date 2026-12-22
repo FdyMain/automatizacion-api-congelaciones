@@ -5,7 +5,11 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
-/** Conversor JSON compartido. Las fechas viajan en formato ISO, por ejemplo 2026-03-10. */
+/**
+ * Conversor JSON compartido. Las fechas viajan en formato ISO, por ejemplo 2026-03-10.
+ *
+ * @author Fredy Ardila
+ */
 public final class Json {
 
     public static final ObjectMapper MAPPER =

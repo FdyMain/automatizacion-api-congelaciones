@@ -7,6 +7,8 @@ import java.util.stream.Collectors;
 /**
  * Errores que el emulador comete a propósito. A y B son los hallazgos del caso y están activos por
  * defecto; los demás son hipotéticos y sirven para comprobar que las pruebas los detectarían.
+ *
+ * @author Fredy Ardila
  */
 public enum Defecto {
     /** Hallazgo A: rechaza una congelación de exactamente 60 días. */

@@ -15,6 +15,8 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * Proveedor de pagos emulado. Guarda lo que recibe para que las pruebas lo consulten y puede fallar
  * a pedido. Dos peticiones con la misma Idempotency-Key cuentan como una sola operación.
+ *
+ * @author Fredy Ardila
  */
 public final class PagosApi implements AutoCloseable {
 

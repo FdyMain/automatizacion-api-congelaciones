@@ -5,7 +5,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
-/** Prepara el escenario en el emulador: datos, fecha y procesos nocturnos. */
+/**
+ * Prepara el escenario en el emulador: datos, fecha y procesos nocturnos.
+ *
+ * @author Fredy Ardila
+ */
 public final class ControlCliente {
 
     private final ClienteHttp http;

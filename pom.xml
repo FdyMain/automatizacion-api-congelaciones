@@ -9,6 +9,15 @@
     <version>1.0.0</version>
     <name>Pruebas de API: congelación de membresías</name>
 
+    <developers>
+        <developer>
+            <name>Fredy Ardila</name>
+            <roles>
+                <role>Automatizador de pruebas</role>
+            </roles>
+        </developer>
+    </developers>
+
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

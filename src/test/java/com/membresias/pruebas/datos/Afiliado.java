@@ -2,7 +2,11 @@ package com.membresias.pruebas.datos;
 
 import java.time.LocalDate;
 
-/** Afiliado ficticio. Parte de un caso válido y cada escenario cambia solo lo que le importa. */
+/**
+ * Afiliado ficticio. Parte de un caso válido y cada escenario cambia solo lo que le importa.
+ *
+ * @author Fredy Ardila
+ */
 public record Afiliado(
         String afiliadoId,
         boolean activa,

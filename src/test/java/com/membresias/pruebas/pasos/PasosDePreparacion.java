@@ -7,7 +7,11 @@ import com.membresias.pruebas.datos.Afiliado;
 import io.cucumber.java.es.Dado;
 import java.time.LocalDate;
 
-/** Pasos "Dado": dejan listo el escenario. */
+/**
+ * Pasos "Dado": dejan listo el escenario.
+ *
+ * @author Fredy Ardila
+ */
 public class PasosDePreparacion {
 
     private final Contexto contexto;

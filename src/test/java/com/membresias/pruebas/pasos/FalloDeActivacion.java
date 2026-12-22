@@ -3,7 +3,11 @@ package com.membresias.pruebas.pasos;
 import com.membresias.emulador.pagos.FalloPagos;
 import java.util.Arrays;
 
-/** Fallos del caso 2, con lo que debe verse después de la primera ejecución si de verdad ocurrieron. */
+/**
+ * Fallos del caso 2, con lo que debe verse después de la primera ejecución si de verdad ocurrieron.
+ *
+ * @author Fredy Ardila
+ */
 enum FalloDeActivacion {
     RESPUESTA_PERDIDA(
             "Pagos suspende el cobro, pero su respuesta no llega", FalloPagos.RESPUESTA_PERDIDA, 500, 1, 0),
