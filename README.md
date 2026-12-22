@@ -56,8 +56,8 @@ Hace dos ejecuciones de los mismos casos:
 
 | Trabajo | Comando | Resultado esperado | Informe |
 |---|---|---|---|
-| **Con hallazgos A y B** | `./mvnw clean verify` | **Rojo:** 7 de 14 fallan | `informe-allure` |
-| **Backend corregido** | `./mvnw clean verify -Ddefectos=ninguno` | **Verde:** pasan los 14 | `informe-allure-backend-corregido` |
+| **Con hallazgos A y B** | `./mvnw clean verify` | **Rojo:** 7 de 14 fallan | `informe-allure-con-hallazgos-a-y-b` |
+| **Todos exitosos (sin hallazgos)** | `./mvnw clean verify -Ddefectos=ninguno` | **Verde:** pasan los 14 | `informe-allure-todos-exitosos` |
 
 El rojo es correcto mientras el backend tenga los hallazgos. El verde, con los mismos casos y el mismo código, demuestra que el error está en el backend y no en la automatización. El resumen de cada ejecución dice qué escenarios fallaron.
 
@@ -83,4 +83,4 @@ allurerc.mjs                    Presentación del informe
 ## Ramas
 
 - `main`: versión estable.
-- `feature`: desarrollo. Los cambios llegan a `main` por pull request, con el trabajo "Backend corregido" en verde.
+- `feature`: desarrollo. Los cambios llegan a `main` por pull request, con el trabajo "Todos exitosos (sin hallazgos)" en verde.

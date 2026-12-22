@@ -30,11 +30,11 @@ jobs:
           - nombre: Con hallazgos A y B
             defectos: "A,B"
             opciones: ""
-            informe: informe-allure
-          - nombre: Backend corregido
+            informe: informe-allure-con-hallazgos-a-y-b
+          - nombre: Todos exitosos (sin hallazgos)
             defectos: ninguno
             opciones: -Ddefectos=ninguno
-            informe: informe-allure-backend-corregido
+            informe: informe-allure-todos-exitosos
     steps:
       - uses: actions/checkout@v7
 
@@ -105,7 +105,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: informe-allure
+          name: informe-allure-con-hallazgos-a-y-b
           path: informe
       - uses: actions/upload-pages-artifact@v5
         with:
